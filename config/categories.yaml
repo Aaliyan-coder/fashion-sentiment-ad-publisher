@@ -1,0 +1,40 @@
+# Item categories, detected from product names / video titles / tags.
+# ORDER MATTERS: the first category with a matching keyword wins, so keep
+# specific categories (bridal, abaya) above generic ones (pret).
+# Keywords are matched as whole words/phrases, case-insensitive.
+# English, Roman Urdu and Urdu spellings can all be listed.
+categories:
+  - name: bridal
+    keywords: [bridal, bride, wedding dress, wedding wear, barat, walima, mehndi dress, lehenga, lehnga, لہنگا, عروسی]
+  - name: abaya
+    keywords: [abaya, abayas, burqa, burka, jilbab, عبایا, برقع]
+  - name: formal
+    keywords: [formal, formals, luxury pret, festive, chiffon, organza, velvet, net dress, eid collection]
+  - name: lawn
+    keywords: [lawn, لان]
+  - name: unstitched
+    keywords: [unstitched, un-stitched, unstiched, un stitched, 3 piece, 3-piece, 3pc, three piece, 2 piece, 2-piece, 2pc, two piece, ان سلا]
+  - name: kurta
+    keywords: [kurta, kurtas, kurti, kurtis, کرتا, کرتی]
+  - name: shalwar kameez
+    keywords: [shalwar kameez, salwar kameez, kameez shalwar, shalwar, salwar, kameez, شلوار, قمیض]
+  - name: pret
+    keywords: [pret, ready to wear, ready-to-wear, stitched, rtw]
+  - name: winter
+    keywords: [khaddar, khadar, karandi, marina, winter collection, shawl, shawls, cardigan, sweater, wool]
+  - name: dupatta
+    keywords: [dupatta, dupattas, stole, دوپٹہ]
+  - name: bottoms
+    keywords: [trouser, trousers, pants, culottes, tights, cigarette pants, palazzo]
+  - name: menswear
+    keywords: [mens, menswear, men's, waistcoat, sherwani, kameez shalwar men, unstitched men]
+  - name: kids
+    keywords: [kids, kid, girls, boys, baby, children, bachon]
+  - name: footwear
+    keywords: [shoes, shoe, khussa, khussay, sandals, heels, chappal, slippers, footwear]
+  - name: fragrance
+    keywords: [perfume, fragrance, attar, body mist, cologne]
+  - name: accessories
+    keywords: [bag, bags, handbag, clutch, jewellery, jewelry, earrings, accessories]
+  - name: home
+    keywords: [bedsheet, bed sheet, bedding, cushion, curtains, towel, home collection]

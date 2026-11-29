@@ -1,0 +1,23 @@
+# Aspect tags applied to each comment by keyword rules (whole word/phrase,
+# case-insensitive). A comment can have several aspects. Add spellings freely.
+aspects:
+  quality:
+    [quality, fabric, material, cloth, kapra, kapray, kapda, kapde, stuff, stitching, silai, durable,
+     durability, faded, fade, fading, shrink, shrinked, shrunk, soft, rough, thin, transparent,
+     see through, colour bleeding, color bleeding, rang nikal, rang utar, maal, meyar, miyar,
+     معیار, کپڑا, سلائی]
+  price:
+    [price, prices, pricing, expensive, cheap, cheaper, costly, overpriced, over priced, worth,
+     value for money, affordable, budget, mehnga, mehenga, mehngi, mehengi, sasta, sasti, qeemat,
+     keemat, paisa, paise, paisay, sale, discount, rs, pkr, rupees, قیمت, مہنگا, مہنگی, سستا, پیسے]
+  delivery:
+    [delivery, delivered, deliver, courier, shipping, shipment, parcel, order, ordered, received,
+     return, refund, exchange, tcs, leopards, late, delay, delayed, tracking, customer service,
+     customer care, ڈیلیوری, آرڈر]
+  design:
+    [design, designs, print, prints, printed, colour, color, colours, colors, pattern, embroidery,
+     embroidered, kadhai, karhai, style, stylish, beautiful, pretty, gorgeous, elegant, classy,
+     khubsurat, khoobsurat, pyara, pyari, cut, neckline, ڈیزائن, رنگ, خوبصورت, کڑھائی]
+  size_fit:
+    [size, sizes, sizing, fit, fitting, fits, tight, loose, small, large, medium, length, short,
+     long, measurement, measurements, chest, shoulder, xl, xs, سائز, فٹنگ, تنگ, ڈھیلا]

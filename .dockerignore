@@ -1,0 +1,12 @@
+.env
+.git
+**/__pycache__
+**/.pytest_cache
+backend/.venv
+frontend/node_modules
+frontend/.next
+data
+exports
+reports
+models
+text.py

@@ -1,0 +1,8 @@
+# Sentiment model dependencies (worker + local sentiment runs only; the API does not need these).
+# CPU build of torch is installed by default. For an NVIDIA GPU see README "GPU".
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1
+transformers==4.46.2
+sentencepiece==0.2.0
+protobuf==5.28.3
+scikit-learn==1.5.2

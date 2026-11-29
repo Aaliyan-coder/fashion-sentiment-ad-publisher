@@ -1,0 +1,8 @@
+# Local override: Windows refuses to bind host port 3000 on this machine, so serve the site on 3001.
+services:
+  backend:
+    environment:
+      CORS_ORIGINS: http://localhost:3000,http://localhost:3001,http://127.0.0.1:3001
+  frontend:
+    ports: !override
+      - "3001:3000"

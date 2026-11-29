@@ -1,0 +1,103 @@
+# =====================================================================
+# Brands to track. To add a brand, copy one block and edit it, then run:
+#   python -m app.cli sync-brands
+#
+# slug            url-safe id. Never change it after data is collected.
+# name            display name
+# search_name     name used inside search_templates (defaults to name)
+# aliases         words/phrases that identify the brand in a video's title,
+#                 description, tags or channel name (case-insensitive, whole word).
+#                 Search results that mention none of them are discarded.
+# extra_searches  additional YouTube search queries (each costs 100 quota units)
+# youtube_handle  official channel handle. Resolved once with channels.list
+#                 (1 unit). If the handle is wrong it is logged and skipped.
+#                 The handles below are best guesses. Check them on YouTube.
+# website         brand store base URL (no trailing slash)
+# catalog.type    auto | shopify | sitemap | none
+#                 auto: tries Shopify /products.json first, then sitemap + JSON-LD
+# catalog.product_url_regex  (sitemap only) regex a URL must match to be
+#                 treated as a product page
+# active          false = keep data but stop collecting
+# =====================================================================
+
+defaults:
+  search_templates:
+    - "{name} haul"
+    - "{name} review"
+    - "{name} unboxing"
+    - "{name} lawn collection"
+    - "{name} new collection"
+
+brands:
+  - slug: j
+    name: "J. (Junaid Jamshed)"
+    search_name: "Junaid Jamshed"
+    aliases: ["junaid jamshed", "j.", "j dot", "jdot", "junaidjamshed"]
+    extra_searches: ["J. kurta review", "J. dot haul"]
+    youtube_handle: "@JunaidJamshedOfficial"
+    website: "https://www.junaidjamshed.com"
+    catalog: { type: auto }
+
+  - slug: khaadi
+    name: "Khaadi"
+    aliases: ["khaadi"]
+    extra_searches: ["Khaadi kurta review"]
+    youtube_handle: "@khaadi"
+    website: "https://pk.khaadi.com"
+    catalog: { type: auto }
+
+  - slug: sapphire
+    name: "Sapphire"
+    aliases: ["sapphire", "sapphireonline"]
+    youtube_handle: "@SapphirePakistan"
+    website: "https://pk.sapphireonline.pk"
+    catalog: { type: auto }
+
+  - slug: gul-ahmed
+    name: "Gul Ahmed"
+    aliases: ["gul ahmed", "gulahmed", "gul ahmad", "ideas by gul ahmed"]
+    youtube_handle: "@GulAhmedFashion"
+    website: "https://www.gulahmedshop.com"
+    catalog: { type: auto }
+
+  - slug: alkaram-studio
+    name: "Alkaram Studio"
+    aliases: ["alkaram", "al karam", "al-karam", "alkaram studio"]
+    youtube_handle: "@AlkaramStudio"
+    website: "https://www.alkaramstudio.com"
+    catalog: { type: auto }
+
+  - slug: limelight
+    name: "Limelight"
+    aliases: ["limelight", "lime light"]
+    youtube_handle: "@limelightpk"
+    website: "https://www.limelight.pk"
+    catalog: { type: auto }
+
+  - slug: bonanza-satrangi
+    name: "Bonanza Satrangi"
+    aliases: ["bonanza satrangi", "bonanza", "satrangi"]
+    youtube_handle: "@BonanzaSatrangi"
+    website: "https://bonanzasatrangi.com"
+    catalog: { type: auto }
+
+  - slug: nishat-linen
+    name: "Nishat Linen"
+    aliases: ["nishat linen", "nishat", "nishatlinen"]
+    youtube_handle: "@NishatLinen"
+    website: "https://nishatlinen.com"
+    catalog: { type: auto }
+
+  - slug: maria-b
+    name: "Maria B"
+    aliases: ["maria b", "mariab", "maria.b"]
+    youtube_handle: "@MariaBOfficial"
+    website: "https://www.mariab.pk"
+    catalog: { type: auto }
+
+  - slug: sana-safinaz
+    name: "Sana Safinaz"
+    aliases: ["sana safinaz", "sanasafinaz"]
+    youtube_handle: "@SanaSafinaz"
+    website: "https://www.sanasafinaz.com"
+    catalog: { type: auto }

@@ -1,0 +1,86 @@
+name: pk-fashion-sentiment
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pkfashion}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pkfashion}
+      POSTGRES_DB: ${POSTGRES_DB:-pkfashion}
+    command: >
+      postgres -c shared_buffers=512MB -c work_mem=32MB -c maintenance_work_mem=256MB
+               -c effective_cache_size=1536MB -c max_connections=100
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pkfashion} -d ${POSTGRES_DB:-pkfashion}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        INSTALL_ML: "false"
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-pkfashion}:${POSTGRES_PASSWORD:-pkfashion}@postgres:5432/${POSTGRES_DB:-pkfashion}
+    command: >
+      sh -c "python -m app.cli init-db &&
+             uvicorn app.api.main:app --host 0.0.0.0 --port 8000 --workers 2"
+    ports:
+      - "8000:8000"
+    volumes:
+      - appdata:/srv/data
+      - exports:/srv/exports
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        INSTALL_ML: "true"
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-pkfashion}:${POSTGRES_PASSWORD:-pkfashion}@postgres:5432/${POSTGRES_DB:-pkfashion}
+      HF_HOME: /srv/models/hf-cache
+    command: python -m app.worker
+    volumes:
+      - appdata:/srv/data
+      - exports:/srv/exports
+      - reports:/srv/reports
+      - models:/srv/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+# Named volumes (no host bind mounts, so it works whatever your Windows path/sharing settings are).
+# config/ is baked into the images: after editing config/*.yaml run `docker compose up -d --build`.
+# Copy exports to Windows with:  docker compose cp worker:/srv/exports ./exports
+volumes:
+  pgdata:
+  appdata:
+  exports:
+  reports:
+  models:
